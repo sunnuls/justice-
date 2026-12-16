@@ -1,36 +1,38 @@
 [package]
 name = "justice"
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 build = "build.rs"
 
 [profile.release]
-opt-level = "z"          # Максимальная оптимизация по размеру
-lto = true               # Link Time Optimization
-codegen-units = 1        # Улучшает сжатие, замедляет сборку
-strip = true             # Удаляет символы отладки
-panic = "abort"          # Уменьшает размер бинарника при панике
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
 
 [dependencies]
-dirs = "5.0"
 zip = "0.6"
 reqwest = { version = "0.11", features = ["blocking", "json", "multipart"] }
-tokio = { version = "1", features = ["full"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 aes-gcm = "0.10"
 rand = "0.8"
+hostname = "0.4"
+dirs = "5.0"
+base64 = "0.22"
 rusqlite = { version = "0.30", features = ["bundled"] }
-hex = "0.4"
+winapi = { version = "0.3", features = ["wincrypt", "memoryapi", "winbase", "processthreadsapi"] }
 
-# Зависимости только для Windows
 [target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.52", features = [
+    "Win32_System_Diagnostics_Debug",
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+] }
 winreg = "0.52"
-windows-sys = { version = "0.52", features = ["Win32_System_Threading", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader"] }
-
-# Зависимости только для macOS
-[target.'cfg(target_os = "macos")'.dependencies]
-security-framework = "2.9"
 
 [build-dependencies]
 winres = "0.1"

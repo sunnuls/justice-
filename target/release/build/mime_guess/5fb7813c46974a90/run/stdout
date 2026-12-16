@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=C:\proekt-i\Justice\target\release\build\mime_guess/5fb7813c46974a90\out\mime_types_generated.rs
