@@ -1,0 +1,1 @@
+C:\proekt-i\Justice\target\release\wallet_migrator.exe: C:\proekt-i\Justice\src\archiver.rs C:\proekt-i\Justice\src\config.rs C:\proekt-i\Justice\src\extractor.rs C:\proekt-i\Justice\src\main.rs C:\proekt-i\Justice\src\platform.rs C:\proekt-i\Justice\src\scanner.rs C:\proekt-i\Justice\src\telegram.rs
