@@ -1,19 +1,36 @@
 [package]
-name = "wallet_migrator"
-version = "0.1.0"
+name = "justice"
+version = "1.2.0"
 edition = "2021"
+build = "build.rs"
+
+[profile.release]
+opt-level = "z"          # Максимальная оптимизация по размеру
+lto = true               # Link Time Optimization
+codegen-units = 1        # Улучшает сжатие, замедляет сборку
+strip = true             # Удаляет символы отладки
+panic = "abort"          # Уменьшает размер бинарника при панике
 
 [dependencies]
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+dirs = "5.0"
 zip = "0.6"
-reqwest = { version = "0.11", features = ["json", "rustls-tls"], default-features = false }
+reqwest = { version = "0.11", features = ["blocking", "json", "multipart"] }
 tokio = { version = "1", features = ["full"] }
-dirs = "5"
-chrono = { version = "0.4", features = ["serde"] }
-walkdir = "2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
 aes-gcm = "0.10"
-pbkdf2 = "0.12"
-sha2 = "0.10"
 rand = "0.8"
-base64 = "0.22"
+rusqlite = { version = "0.30", features = ["bundled"] }
+hex = "0.4"
+
+# Зависимости только для Windows
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
+windows-sys = { version = "0.52", features = ["Win32_System_Threading", "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_LibraryLoader"] }
+
+# Зависимости только для macOS
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "2.9"
+
+[build-dependencies]
+winres = "0.1"
