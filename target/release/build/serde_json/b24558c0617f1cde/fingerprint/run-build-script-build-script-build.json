@@ -1,0 +1,1 @@
+{"rustc":16385448910752380894,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[8160210889872729633,"build_script_build",false,6162663862615798219]],"local":[{"RerunIfChanged":{"output":"release\\build\\serde_json/b24558c0617f1cde\\run\\stdout","paths":["build.rs"]}}],"rustflags":["-C","link-arg=/STACK:8388608"],"config":0,"compile_kind":0}

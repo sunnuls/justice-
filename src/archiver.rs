@@ -1,5 +1,5 @@
 use std::fs;
-use std::io::Cursor;
+use std::io::{Cursor, Write};
 use aes_gcm::{aead::Aead, Aes256Gcm, KeyInit, Nonce};
 use rand::RngCore;
 use serde_json::Value;
